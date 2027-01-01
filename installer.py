@@ -362,7 +362,11 @@ def install_subportal():
     print('\nApplying NetStyle subscriber portal...')
     script = Path('/root/dnsfabric-update-subportal.sh')
     try:
-        download('https://raw.githubusercontent.com/Net-spoof/dnsfabric/main/update-subportal.sh', script)
+        local_script = Path(__file__).resolve().parent / 'update-subportal.sh'
+        if not local_script.is_file():
+            raise RuntimeError('update-subportal.sh not found next to installer.py; refusing to fetch remote code')
+        shutil.copyfile(local_script, script)
+        script.chmod(0o700)
         subprocess.run(['bash', str(script), '--check'], check=True)
         subprocess.run(['bash', str(script)], check=True)
         r = subprocess.run(['systemctl', 'is-active', '--quiet', 'soar-panel'], check=False)

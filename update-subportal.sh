@@ -27,8 +27,8 @@ EXECSTART="$(systemctl show "$SERVICE" -p ExecStart --value)"
 [[ "$EXECSTART" == *"$BIN"* ]] || { echo "ERROR: unexpected panel binary path" >&2; exit 1; }
 
 case "$(uname -m)" in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
+  x86_64) ARCH=amd64; EXPECTED_SHA256=ec7dde6e13b56e0bc318d318e892b507481793551feaaa8cafd719e5d19acd88 ;;
+  aarch64) ARCH=arm64; EXPECTED_SHA256=6194ba5c2e00c47849fa952aebc746fd768f266d06ffdfe61806876bceb339c2 ;;
   *) echo "ERROR: unsupported architecture" >&2; exit 1 ;;
 esac
 
@@ -43,10 +43,9 @@ trap 'rm -rf -- "$WORK"' EXIT
 FILE="dnsfabric-subportal-linux-$ARCH.tar.gz"
 
 echo "===== DOWNLOAD RELEASE ====="
-curl -fsSL --retry 3 --connect-timeout 20 --max-time 180 -o "$WORK/$FILE" "$BASE/$FILE"
-curl -fsSL --retry 3 --connect-timeout 20 --max-time 90 -o "$WORK/SHA256SUMS" "$BASE/SHA256SUMS"
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 20 --max-time 180 -o "$WORK/$FILE" "$BASE/$FILE"
 cd "$WORK"
-awk -v file="$FILE" '$2==file {print; matched++} END {if(matched!=1) exit 1}' SHA256SUMS > TARGET.sha256
+printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" > TARGET.sha256
 sha256sum --check --strict TARGET.sha256
 
 mapfile -t ENTRIES < <(tar -tzf "$FILE")
