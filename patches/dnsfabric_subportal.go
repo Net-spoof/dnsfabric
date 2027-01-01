@@ -76,7 +76,7 @@ var subscriberPortalTemplate = template.Must(template.New("subscriber").Parse(`
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:30px 16px 48px;background:radial-gradient(ellipse at 2% 7%,#1c4563,transparent 39%),radial-gradient(ellipse at 98% 92%,#0c3b42,transparent 37%),#0a1019;color:#eaf5fc}
+body{margin:0;min-height:100vh;padding:30px 16px 48px;background:radial-gradient(900px 500px at 80% -10%,#1d4ed855,transparent),radial-gradient(700px 500px at 0% 110%,#7c3aed44,transparent),#070b16;color:#eef2ff}
 main{max-width:860px;margin:0 auto}
 .masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .masthead .title{font-size:22px;font-weight:850;letter-spacing:-.6px}
@@ -84,7 +84,9 @@ main{max-width:860px;margin:0 auto}
 .status{display:inline-flex;align-items:center;gap:7px;color:#8af3cd;background:#123a32;border:1px solid #367562;border-radius:100px;padding:8px 12px;font-size:12px}
 .status.off{background:#443025;color:#ffd2ad;border-color:#80523c}
 .status:before{content:"";display:block;width:7px;height:7px;background:currentColor;border-radius:50%}
-.panel{padding:28px;background:linear-gradient(135deg,#18293a,#111d2b);border:1px solid #395267;border-radius:24px;box-shadow:0 22px 75px #0008}
+.panel{padding:28px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:22px;box-shadow:0 16px 40px #0006;backdrop-filter:blur(12px)}
+.logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;font-size:30px;font-weight:800;box-shadow:0 18px 40px #2563eb55;flex:none}
+.masthead .brand{display:flex;align-items:center;gap:14px}
 .kicker{color:#6ee6cc;font-size:11px;font-weight:700;letter-spacing:.08em;direction:ltr;text-align:right}
 h1{font-size:clamp(20px,4vw,29px);margin:10px 0 25px;overflow-wrap:anywhere}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -95,16 +97,16 @@ h1{font-size:clamp(20px,4vw,29px);margin:10px 0 25px;overflow-wrap:anywhere}
 .usage-head{display:flex;justify-content:space-between;align-items:center;color:#b7cad9;font-size:12px;margin-bottom:10px}
 progress{width:100%;height:11px;appearance:none;-webkit-appearance:none;border:0;border-radius:100px;overflow:hidden;background:#314356}
 progress::-webkit-progress-bar{background:#314356;border-radius:100px}
-progress::-webkit-progress-value{background:linear-gradient(90deg,#168da7,#5ce0b6)}
-progress::-moz-progress-bar{background:#46cfac}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#22c55e,#0ea5e9,#7c3aed)}
+progress::-moz-progress-bar{background:linear-gradient(90deg,#22c55e,#0ea5e9,#7c3aed)}
 .section{margin-top:28px;border-top:1px solid #ffffff1c;padding-top:23px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
 h2{font-size:18px;margin:0}
 .subtitle{font-size:12px;color:#96afc0;margin-top:5px;direction:ltr;text-align:right}
 .count{border:1px solid #466578;color:#bed6e2;background:#ffffff08;padding:6px 10px;border-radius:999px;font-size:11px;white-space:nowrap}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0}
-.btn,.button,.qr-toggle{font:inherit;font-size:12px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid #4c667b;background:#223e51;color:#ebf7fe;border-radius:11px;padding:11px 13px;cursor:pointer;text-decoration:none;min-height:43px;text-align:center}
-.btn.primary,.button.primary{color:#061f23;background:#5fe2c7;border-color:#5fe2c7}
+.btn,.button,.qr-toggle{font:inherit;font-size:12px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;border-radius:13px;padding:11px 13px;cursor:pointer;text-decoration:none;min-height:43px;text-align:center}
+.btn.primary,.button.primary{color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);border:0}
 .btn:hover,.button:hover,.qr-toggle:hover{filter:brightness(1.12)}.add-app::before{content:"📋";font-size:16px;line-height:1}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #7bdccf;outline-offset:3px}
 .subfield,.configfield{display:block;width:100%;background:#0b1522;border:1px solid #355065;border-radius:11px;color:#d7e6f1;padding:12px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
@@ -113,7 +115,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #7b
 .subqr{text-align:center;margin:17px auto 0;padding-top:15px;border-top:1px solid #ffffff13}
 .subqr img,.qr-details img{display:block;margin:0 auto;background:white;border-radius:13px;padding:9px;width:178px;max-width:100%;height:auto;image-rendering:auto}
 .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.profile-card{min-width:0;background:#0c1b2a;border:1px solid #314e63;border-radius:18px;padding:17px}
+.profile-card{min-width:0;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:22px;padding:18px;box-shadow:0 16px 40px #0006}
 .profile-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:13px}
 .engine{display:inline-flex;padding:7px 11px;border-radius:999px;background:#13443f;color:#79f1d7;font-size:12px;font-weight:800;direction:ltr}
 .engine.cotten{background:#26385e;color:#a3c3ff}
@@ -156,7 +158,7 @@ dialog img{display:block;width:min(100%,345px);margin:0 auto;background:#fff;bor
 <body>
 <main>
 <header class="masthead">
-<div><div class="title">پنل اشتراک</div><div class="eyebrow">SUBSCRIPTION MANAGEMENT</div></div>
+<div class="brand"><div class="logo">N</div><div><div class="title">پنل اشتراک</div><div class="eyebrow">NETSTYLE SUBSCRIPTION</div></div></div>
 <span class="status {{if not .Active}}off{{end}}">{{.StateFA}} · {{.StateEN}}</span>
 </header>
 <article class="panel">
@@ -233,6 +235,7 @@ dialog img{display:block;width:min(100%,345px);margin:0 auto;background:#fff;bor
 </section>
 </article>
 <p class="privacy">لینک اشتراک و QRهای اتصال محرمانه‌اند. آن‌ها را در پیام عمومی یا تصویر منتشر نکنید.</p>
+<p class="privacy">NetStyle Subscription</p>
 </main>
 <dialog id="app-dialog" aria-labelledby="app-dialog-title">
 <div class="dialog-title"><strong id="app-dialog-title">راهنمای افزودن اشتراک</strong><button id="app-close" type="button" class="button">بستن · Close</button></div>

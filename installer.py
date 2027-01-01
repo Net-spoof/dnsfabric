@@ -358,6 +358,24 @@ def verify_result(cfg):
                 abort('HTTPS TLS version unexpected')
 
 
+def install_subportal():
+    print('\nApplying NetStyle subscriber portal...')
+    script = Path('/root/dnsfabric-update-subportal.sh')
+    try:
+        download('https://raw.githubusercontent.com/Net-spoof/dnsfabric/main/update-subportal.sh', script)
+        subprocess.run(['bash', str(script), '--check'], check=True)
+        subprocess.run(['bash', str(script)], check=True)
+        r = subprocess.run(['systemctl', 'is-active', '--quiet', 'soar-panel'], check=False)
+        if r.returncode:
+            raise RuntimeError('panel service not active after portal update')
+        print('NetStyle subscriber portal applied: /s/TOKEN in browser, raw output for apps.')
+        return True
+    except Exception as exc:
+        print('WARNING: panel installed, but subscriber portal was not applied: ' + str(exc))
+        print('Run manually later: bash /root/dnsfabric-update-subportal.sh --check && bash /root/dnsfabric-update-subportal.sh')
+        return False
+
+
 def collect_config():
     print('\nDNSFabric — WhiteDNS guided setup (FA / EN)')
     print('Installation is for a FRESH VPS only. Existing installations will NOT be replaced.')
@@ -420,6 +438,8 @@ def main():
     print('\nOfficial panel installed and server-side probes passed.')
     url = run_security(cfg)
     verify_result(cfg)
+    portal = install_subportal()
+    verify_result(cfg)
     print('\n' + '=' * 64)
     print('INSTALL SUCCESS — DNSFabric / WhiteDNS ' + VERSION)
     print('Panel URL : ' + url)
@@ -428,6 +448,7 @@ def main():
     print('Server IP : ' + cfg['public_ip'])
     print('Tunnel    : ' + cfg['zone'])
     print('Engines   : Soar, CottenDNS, MasterDNS (available per account)')
+    print('Subscriber portal: ' + ('NetStyle /s/TOKEN applied' if portal else 'not applied; see manual updater command above'))
     print('Next: log in, create account, import subscription into WhiteDNS Android.')
     print('IMPORTANT: Save password privately. It is intentionally not saved by this wrapper.')
     print('This confirms server-side tests, NOT access during a nationwide shutdown.')
