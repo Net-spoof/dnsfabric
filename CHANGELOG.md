@@ -1,6 +1,6 @@
 # Changelog
 
-## DNSFabric Subscriber Portal · 0.8.2.8 (preview)
+## DNSFabric Subscriber Portal · 0.8.2.7 (preview)
 
 - Applied the approved NetStyle subscription design: dark blue/purple glass page, gradient logo and primary actions, per-engine cards, usage/expiry bar, copy/Add-to-App/QR actions and subscription QR.
 - Fresh installs now apply the subscriber portal automatically after panel verification; existing panels use the guarded `update-subportal.sh` updater. Portal failure never hides a successful panel install and prints the manual updater command.

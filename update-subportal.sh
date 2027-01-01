@@ -12,7 +12,7 @@ done
 BIN=/usr/local/bin/soar-panel
 DB=/var/lib/soar-panel/panel.db
 SERVICE=soar-panel.service
-RELEASE=dnsfabric-subportal-v0.8.2.8
+RELEASE=dnsfabric-subportal-v0.8.2.7
 BASE="https://github.com/Net-spoof/dnsfabric/releases/download/$RELEASE"
 [[ -x "$BIN" && -s "$DB" ]] || { echo "ERROR: WhiteDNS panel not installed" >&2; exit 1; }
 [[ -f /var/lib/soar-panel/access.json ]] || { echo "ERROR: access settings unavailable" >&2; exit 1; }
